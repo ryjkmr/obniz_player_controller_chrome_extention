@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Obniz Player Controller",
+  "version": "1.1.0",
+  "description": "Obnizのボタンで動画の再生/一時停止・スキップ・速度を操作します。",
+  "icons": {},
+  "action": {
+    "default_title": "Start Obniz Player Controller"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  // ▼ 自動起動（URLマッチ）したい場合は残す／絞る
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["vendor/obniz.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  // ▼ アイコンクリック注入に必要
+  "permissions": ["scripting", "activeTab"]
+}
